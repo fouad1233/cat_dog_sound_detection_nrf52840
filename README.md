@@ -1,6 +1,6 @@
 # Dog / Cat Sound Detection on nRF52840
 
-Listens through the onboard microphone of an **Adafruit Feather nRF52840 Sense** and classifies the sound every 500 ms with an [Edge Impulse](https://edgeimpulse.com) model. The onboard NeoPixel shows the result:
+Listens through the onboard microphone of an **Adafruit Feather nRF52840 Sense** and classifies the sound every 500 ms with an [Edge Impulse](https://edgeimpulse.com) model ([Edge Impulse project](https://studio.edgeimpulse.com/studio/1195117)). The onboard NeoPixel shows the result:
 
 | Sound | LED |
 |-------|-----|
@@ -93,4 +93,4 @@ build_flags = -DEI_CLASSIFIER_SLICES_PER_MODEL_WINDOW=2   ; 2 s / 2 = 1000 ms up
 
 ## Updating the model
 
-Export a new **Arduino library** from Edge Impulse and replace `lib/dog_cat_detection_inferencing/` with it. If the library name changes, update the `#include` in `src/main.cpp`. The labels must stay `dog`, `cat` and `other`, or the LED mapping in `show_label()` needs updating.
+The model is trained in the [Edge Impulse project](https://studio.edgeimpulse.com/studio/1195117) (project ID 1195117). Export a new **Arduino library** from its Deployment page and replace `lib/dog_cat_detection_inferencing/` with it. If the library name changes, update the `#include` in `src/main.cpp`. The labels must stay `dog`, `cat` and `other`, or the LED mapping in `show_label()` needs updating.
