@@ -51,9 +51,9 @@ lib/dog_cat_detection_inferencing/   Edge Impulse Arduino library export (unmodi
 
 In `src/main.cpp`:
 
-- `BRIGHTNESS`: LED brightness (0–255).
-- `PDM.setGain(127)`: microphone gain. Lower it if loud rooms get misclassified.
+- `LED_BRIGHTNESS`: LED brightness (0–255).
+- `MIC_GAIN` (default 70, max 127): microphone gain. Lower it if loud rooms get misclassified, raise it if quiet sounds are missed.
 
 ## Updating the model
 
-Export a new **Arduino library** from Edge Impulse and replace `lib/dog_cat_detection_inferencing/` with it. If the library name changes, update the `#include` in `src/main.cpp`. The labels must stay `dog`, `cat` and `other`, or the LED mapping in `loop()` needs updating.
+Export a new **Arduino library** from Edge Impulse and replace `lib/dog_cat_detection_inferencing/` with it. If the library name changes, update the `#include` in `src/main.cpp`. The labels must stay `dog`, `cat` and `other`, or the LED mapping in `show_label()` needs updating.
